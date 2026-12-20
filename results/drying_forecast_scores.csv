@@ -1,0 +1,4 @@
+model,train_RMSE,test_RMSE,test_bias,error_at_end
+persistence,1.95,7.07,6.84,10.0
+linear,0.89,1.86,1.38,3.59
+exponential,0.78,5.63,5.34,8.44
