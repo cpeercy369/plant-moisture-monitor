@@ -18,8 +18,9 @@ import matplotlib.dates as mdates
 from scipy.optimize import curve_fit
 from scipy.stats import theilslopes
 
-CSV = Path(sys.argv[1] if len(sys.argv) > 1 else "smart_nursery_data.csv")
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent   # top of the repo
+CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "smart_nursery_data.csv"
+FIG, RES = ROOT / "figures", ROOT / "results"
 LOG = []
 
 
@@ -178,7 +179,7 @@ ax3.set_xlabel("(t − t₀) / s")
 ax3.set_ylabel("(M − L) / (U − L)")
 ax3.set_title("Logistic shape, normalised", loc="left", fontsize=10)
 tidy(ax3)
-fig.savefig(OUT / "s_curve_fit.png", dpi=160)
+fig.savefig(FIG / "s_curve_fit.png", dpi=160)
 plt.close(fig)
 
 # ====================================================================
@@ -268,7 +269,7 @@ axb.set_ylabel("Relative humidity (%)")
 axb.set_title("Day to day: RH follows how much water vapour is in the air\n(daily means; gaps have no data)",
               loc="left", fontsize=10)
 tidy(axb, dates=True)
-fig.savefig(OUT / "humidity_physics.png", dpi=160)
+fig.savefig(FIG / "humidity_physics.png", dpi=160)
 plt.close(fig)
 
 # ====================================================================
@@ -329,8 +330,8 @@ ax.legend(loc="lower left", frameon=False, fontsize=9)
 ax.set_title(f"Morning light arrives a median {sr.lag_min.median():.0f} min after sunrise "
              "(College Park, MD assumed)", loc="left", fontsize=11)
 tidy(ax, dates=True)
-fig.savefig(OUT / "sunrise_tracking.png", dpi=160)
+fig.savefig(FIG / "sunrise_tracking.png", dpi=160)
 plt.close(fig)
 
-(OUT / "results.txt").write_text("\n".join(LOG) + "\n")
-say("\nsaved figures and results.txt to", OUT)
+(RES / "results.txt").write_text("\n".join(LOG) + "\n")
+say("\nsaved figures to", FIG, "and results.txt to", RES)

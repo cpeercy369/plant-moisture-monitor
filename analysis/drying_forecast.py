@@ -23,8 +23,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-CSV = Path(sys.argv[1] if len(sys.argv) > 1 else "smart_nursery_data.csv")
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent   # top of the repo
+CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "smart_nursery_data.csv"
+FIG, RES = ROOT / "figures", ROOT / "results"
 
 WATERED = pd.Timestamp("2026-09-28 12:00")      # first bin after the watering step
 GAP_START = pd.Timestamp("2026-10-08 10:33")     # last training reading is 10:32:52
@@ -117,7 +118,7 @@ print(f"Exponential: M_inf={ex[0]:.1f}, M0={ex[1]:.1f}, tau={ex[2]:.0f} h")
 obs_slope = np.polyfit(t_te, y_te, 1)[0]
 print(f"Observed slope after gap: {obs_slope:.4f} pts/h ({obs_slope*24:.2f} pts/day)")
 print(report.to_string(index=False))
-report.to_csv(OUT / "drying_forecast_scores.csv", index=False)
+report.to_csv(RES / "drying_forecast_scores.csv", index=False)
 
 # ------------------------------------------------------------------ figure
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -168,5 +169,5 @@ ax2.set_xlim(test.index.min() - pd.Timedelta("6h"), test.index.max() + pd.Timede
 for a in (ax, ax2):
     a.grid(axis="y", color=GRID, lw=0.8)
     a.spines[["top", "right"]].set_visible(False)
-fig.savefig(OUT / "drying_forecast.png", dpi=160)
-print("saved", OUT / "drying_forecast.png")
+fig.savefig(FIG / "drying_forecast.png", dpi=160)
+print("saved", FIG / "drying_forecast.png")
